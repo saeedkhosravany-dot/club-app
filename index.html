@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>منشی باشگاه</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+<style>
+:root{
+  --bg:#f3f4f6; --card:#ffffff; --primary:#0f766e; --primary-d:#115e59;
+  --primary-light:#ccfbf1; --text:#111827; --muted:#6b7280; --border:#e5e7eb;
+  --danger:#dc2626; --danger-light:#fee2e2; --success:#16a34a; --success-light:#dcfce7;
+  --warn:#f59e0b; --warn-light:#fef3c7; --shadow:0 1px 3px rgba(0,0,0,.06);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.12);
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --card:#1e293b; --primary:#14b8a6; --primary-d:#0d9488;
+  --primary-light:#134e4a; --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
+  --danger:#f87171; --danger-light:#7f1d1d; --success:#4ade80; --success-light:#14532d;
+  --warn:#fbbf24; --warn-light:#78350f; --shadow:0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; font-family: 'Vazirmatn', -apple-system, Tahoma, sans-serif;
+  background:var(--bg); color:var(--text); padding-bottom:90px; font-size:15px;
+  transition:background .25s, color .25s; line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--primary-d)); color:#fff;
+  padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:10; box-shadow:var(--shadow-lg);
+  padding-top:calc(14px + env(safe-area-inset-top));
+}
+header h1{font-size:17px; margin:0; font-weight:700; display:flex; align-items:center; gap:8px}
+header .actions{display:flex; gap:6px}
+header .icon-btn{
+  background:rgba(255,255,255,.15); border:0; color:#fff; padding:8px 10px;
+  border-radius:10px; font-size:16px; cursor:pointer; transition:.15s;
+}
+header .icon-btn:active{background:rgba(255,255,255,.3); transform:scale(.95)}
+main{padding:12px; max-width:720px; margin:0 auto}
+
+.card{
+  background:var(--card); border-radius:16px; padding:16px; margin-bottom:12px;
+  box-shadow:var(--shadow); border:1px solid var(--border); animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px; font-size:15px; color:var(--primary); display:flex; align-items:center; gap:8px; font-weight:700}
+
+label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px; font-weight:500}
+input,select,textarea{
+  width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:10px;
+  font-family:inherit; font-size:14px; background:var(--bg); color:var(--text); transition:.15s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none; border-color:var(--primary); background:var(--card);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+.row{display:flex; gap:8px}
+.row>div{flex:1}
+
+button.btn{
+  width:100%; padding:13px; border:0; border-radius:12px; font-family:inherit; font-size:15px;
+  font-weight:600; cursor:pointer; margin-top:10px; transition:.15s; display:flex;
+  align-items:center; justify-content:center; gap:8px;
+}
+button.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary); color:#fff}
+.btn-outline{background:var(--card); color:var(--primary); border:1.5px solid var(--primary)}
+.btn-danger{background:var(--danger-light); color:var(--danger)}
+.btn-telegram{background:#229ED9; color:#fff}
+.btn-success{background:var(--success); color:#fff}
+.btn-pdf{background:#dc2626; color:#fff}
+.btn-excel{background:#217346; color:#fff}
+.btn-sm{padding:8px 12px; font-size:12px; width:auto; margin:0; border-radius:9px}
+.btn-xs{padding:6px 10px; font-size:11px; width:auto; margin:0; border-radius:8px}
+
+.chips{display:flex; gap:6px; overflow-x:auto; padding:4px 0 8px; margin:0 -4px}
+.chip{
+  flex-shrink:0; padding:7px 14px; border-radius:20px; background:var(--card);
+  border:1px solid var(--border); font-size:12px; cursor:pointer; transition:.15s;
+  color:var(--text); font-weight:500;
+}
+.chip.active{background:var(--primary); color:#fff; border-color:var(--primary)}
+
+.item{
+  background:var(--card); border-radius:12px; padding:14px; margin-bottom:10px;
+  border:1px solid var(--border); animation:fadeIn .25s ease;
+}
+.item .title{font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.item .meta{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.8}
+.item .actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+
+.badge{
+  display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:20px;
+  font-size:11px; background:var(--primary-light); color:var(--primary); font-weight:600;
+}
+.badge-warn{background:var(--warn-light); color:var(--warn)}
+.badge-green{background:var(--success-light); color:var(--success)}
+.badge-red{background:var(--danger-light); color:var(--danger)}
+.empty{text-align:center; color:var(--muted); padding:32px 16px; font-size:13px}
+.empty .icon{font-size:44px; margin-bottom:8px; opacity:.6}
+
+nav.bottom{
+  position:fixed; bottom:0; left:0; right:0; background:var(--card);
+  border-top:1px solid var(--border); display:flex; z-index:20;
+  padding-bottom: env(safe-area-inset-bottom); box-shadow:0 -2px 12px rgba(0,0,0,.06);
+}
+nav.bottom button{
+  flex:1; background:none; border:0; padding:9px 0; font-family:inherit; font-size:10px;
+  color:var(--muted); cursor:pointer; display:flex; flex-direction:column; align-items:center;
+  gap:2px; transition:.15s; position:relative;
+}
+nav.bottom button.active{color:var(--primary); font-weight:700}
+nav.bottom button.active::before{
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:30px; height:3px; background:var(--primary); border-radius:0 0 3px 3px;
+}
+nav.bottom button span.ic{font-size:18px}
+
+.modal-back{
+  position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; display:none;
+  align-items:flex-end; justify-content:center;
+  backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
+}
+.modal-back.show{display:flex; animation:fadeIn .2s}
+.modal{
+  background:var(--card); border-radius:20px 20px 0 0; width:100%; max-width:600px;
+  max-height:92vh; overflow-y:auto; padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+  animation:slideUp .3s cubic-bezier(.2,.9,.3,1.1);
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.modal h3{margin:0 0 4px; font-size:17px; display:flex; align-items:center; gap:8px}
+.modal .drag-handle{width:44px; height:4px; background:var(--border); border-radius:4px; margin:0 auto 12px;}
+.hint{font-size:11px; color:var(--muted); margin-top:6px; line-height:1.7}
+.divider{height:1px; background:var(--border); margin:14px 0}
+
+.class-select-list{
+  max-height:280px; overflow-y:auto; border:1.5px solid var(--border);
+  border-radius:12px; margin-top:6px;
+}
+.class-select-row{
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
+  border-bottom:1px solid var(--border); cursor:pointer; transition:.15s;
+}
+.class-select-row:last-child{border-bottom:0}
+.class-select-row.selected{background:var(--primary-light)}
+.class-select-row .chk{
+  width:20px; height:20px; border-radius:6px; border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  background:var(--card); color:transparent; font-size:12px; font-weight:700;
+}
+.class-select-row.selected .chk{background:var(--primary); border-color:var(--primary); color:#fff}
+.class-select-row .info{flex:1; min-width:0}
+.class-select-row .name{font-size:13px; font-weight:600}
+.class-select-row .sub{font-size:11px; color:var(--muted); margin-top:2px}
+
+.coach-class{
+  background:var(--bg); border-radius:10px; padding:10px 12px; margin:6px 0;
+  border:1px solid var(--border); font-size:12px;
+}
+.coach-class .t{font-weight:600; font-size:13px; color:var(--primary)}
+.coach-class .m{color:var(--muted); margin-top:3px}
+
+.att-class-card{
+  background:var(--card); border-radius:12px; padding:14px; margin-bottom:10px;
+  border:1px solid var(--border); cursor:pointer; transition:.15s;
+}
+.att-class-card:active{background:var(--bg); transform:scale(.99)}
+.att-class-card .title{font-weight:700; font-size:14px; color:var(--primary)}
+.att-class-card .meta{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.7}
+.att-calendar{display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-top:10px}
+.att-cal-head{text-align:center; font-size:11px; font-weight:700; color:var(--muted); padding:6px 0}
+.att-cal-day{
+  text-align:center; padding:10px 2px; border-radius:9px; font-size:12px;
+  background:var(--bg); color:var(--muted); cursor:default; transition:.15s; position:relative;
+}
+.att-cal-day.active{
+  background:var(--card); border:1.5px solid var(--border); color:var(--text);
+  cursor:pointer; font-weight:600;
+}
+.att-cal-day.active:active{background:var(--primary-light); transform:scale(.94)}
+.att-cal-day.today{background:var(--primary); color:#fff; border:1.5px solid var(--primary)}
+.att-cal-day.has-record::after{
+  content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+  width:5px; height:5px; background:var(--success); border-radius:50%;
+}
+.att-cal-day.today.has-record::after{background:#fff}
+.att-list{max-height:60vh; overflow-y:auto; margin-top:8px; border:1px solid var(--border); border-radius:12px;}
+.att-row{
+  display:flex; align-items:center; justify-content:space-between; padding:12px 14px;
+  border-bottom:1px solid var(--border); font-size:13px; gap:8px;
+}
+.att-row:last-child{border-bottom:0}
+.att-row .info{flex:1; min-width:0}
+.att-row .name{font-weight:600}
+.att-row .sub{font-size:11px; color:var(--muted); margin-top:2px}
+.att-row .btns{display:flex; gap:6px; flex-shrink:0}
+.att-btn{
+  padding:8px 12px; border-radius:9px; border:1.5px solid var(--border);
+  background:var(--card); font-family:inherit; font-size:14px; cursor:pointer; transition:.15s;
+}
+.att-btn.present{background:var(--success); color:#fff; border-color:var(--success)}
+.att-btn.absent{background:var(--danger); color:#fff; border-color:var(--danger)}
+.att-summary{font-size:12px; color:var(--muted); padding:8px 0; display:flex; gap:12px; flex-wrap:wrap}
+
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.stat-box{
+  background:var(--card); border-radius:14px; padding:16px 12px; text-align:center;
+  border:1px solid var(--border);
+}
+.stat-box .icon{font-size:24px; margin-bottom:4px}
+.stat-box .num{font-size:22px; font-weight:700; color:var(--primary)}
+.stat-box .label{font-size:11px; color:var(--muted); margin-top:2px}
+
+.progress{height:8px; background:var(--bg); border-radius:8px; overflow:hidden; margin:8px 0; border:1px solid var(--border);}
+.progress > div{height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-d)); border-radius:8px; transition:width .5s ease;}
+
+#toast{
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:#1f2937; color:#fff; padding:12px 20px; border-radius:12px;
+  font-size:13px; z-index:200; opacity:0; pointer-events:none; transition:.25s;
+  box-shadow:var(--shadow-lg); max-width:90%; text-align:center;
+}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+#toast.success{background:var(--success)}
+#toast.error{background:var(--danger)}
+
+#loading{
+  position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:100; display:none;
+  align-items:center; justify-content:center; color:#fff; font-size:14px;
+  flex-direction:column; gap:14px; backdrop-filter:blur(4px);
+}
+#loading.show{display:flex}
+.spinner{width:44px; height:44px; border:4px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:spin .9s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.report-grid{display:grid; gap:10px}
+.report-card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px;
+}
+.report-card h3{margin:0 0 4px; font-size:14px; color:var(--primary); display:flex; align-items:center; gap:6px}
+.report-card p{margin:0 0 10px; font-size:12px; color:var(--muted); line-height:1.7}
+.report-card .btn-row{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px}
+.report-card .btn-row.full{grid-template-columns:1fr}
+
+.search-box{position:relative; margin-bottom:10px}
+.search-box input{padding-right:38px}
+.search-box .s-icon{position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none}
+.month-nav{display:flex; gap:6px; align-items:center; margin-bottom:8px}
+.month-nav button{
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:8px 12px; font-size:13px; cursor:pointer; color:var(--text); font-family:inherit;
+}
+.month-nav select{flex:1}
+
+/* مبالغ مالی با فونت یکنواخت */
+.money{font-feature-settings:"tnum"; font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏋️ منشی باشگاه</h1>
+  <div class="actions">
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button class="icon-btn" onclick="openSettings()">⚙️</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="bottom">
+  <button data-tab="home" class="active" onclick="switchTab('home')"><span class="ic">🏠</span>خانه</button>
+  <button data-tab="members" onclick="switchTab('members')"><span class="ic">👥</span>اعضا</button>
+  <button data-tab="coaches" onclick="switchTab('coaches')"><span class="ic">🧑‍🏫</span>مربیان</button>
+  <button data-tab="classes" onclick="switchTab('classes')"><span class="ic">📚</span>کلاس‌ها</button>
+  <button data-tab="attendance" onclick="switchTab('attendance')"><span class="ic">📋</span>حضور</button>
+  <button data-tab="finance" onclick="switchTab('finance')"><span class="ic">💰</span>مالی</button>
+  <button data-tab="reports" onclick="switchTab('reports')"><span class="ic">📊</span>گزارش</button>
+</nav>
+
+<div id="loading"><div class="spinner"></div><div>لطفاً صبر کنید...</div></div>
+<div id="toast"></div>
+
+<!-- MODAL: Member -->
+<div class="modal-back" id="modalMember">
+  <div class="modal">
+    <div class="drag-handle"></div>
+    <h3 id="memberModalTitle">➕ ثبت عضو جدید</h3>
+    <input type="hidden" id="memberId">
+    <div class="row">
+      <div><label>نام *</label><input id="mFirst" placeholder="نام"></div>
+      <div><label>نام خانوادگی *</label><input id="mLast" placeholder="نام خانوادگی"></div>
+    </div>
+    <label>شماره تماس</label><input id="mPhone" placeholder="09..." inputmode="numeric">
+    <label>کلاس‌های عضو (می‌تواند چند کلاس انتخاب شود)</label>
+    <div class="class-select-list" id="mClassList"></div>
+    <div class="hint">اگر کلاس موردنظر وجود ندارد، ابتدا از تب «کلاس‌ها» یا «مربیان» یک کلاس اضافه کنید.</div>
+    <div class="divider"></div>
+    <div style="background:var(--bg); padding:10px 12px; border-radius:10px">
+      <div style="display:flex; justify-content:space-between; font-size:13px">
+        <span>جمع شهریه ماهانه:</span>
+        <b class="money" style="color:var(--primary)" id="mFeeTotal">۰ تومان</b>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveMember()">💾 ذخیره</button>
+    <button class="btn btn-outline" onclick="closeModal('modalMember')">انصراف</button>
+  </div>
+</div>
+
+<!-- MODAL: Coach -->
+<div class="modal-back" id="modalCoach">
+  <div class="modal">
+    <div class="drag-handle"></div>
+    <h3 id="coachModalTitle">➕ ثبت مربی جدید</h3>
+    <input type="hidden" id="coachId">
+    <div class="row">
+      <div><label>نام *</label><input id="cFirst"></div>
+      <div><label>نام خانوادگی *</label><input id="cLast"></div>
+    </div>
+    <label>شماره تماس</label><input id="cPhone" inputmode="numeric">
+    <div class="row">
+      <div><label>درصد سهم (%)</label><input id="cRate" type="number" value="40" inputmode="numeric"></div>
+      <div><label>حقوق ثابت</label><input id="cFixed" type="number" value="0" inputmode="numeric" class="money-input"></div>
+    </div>
+    <div class="hint">💡 حقوق ماهانه = مجموع (تعداد اعضای هر کلاس × شهریه کلاس × درصد) + حقوق ثابت</div>
+    <button class="btn btn-primary" onclick="saveCoach()">💾 ذخیره</button>
+    <button class="btn btn-outline" onclick="closeModal('modalCoach')">انصراف</button>
+  </div>
+</div>
+
+<!-- MODAL: Class -->
+<div class="modal-back" id="modalClass">
+  <div class="modal">
+    <div class="drag-handle"></div>
+    <h3 id="classModalTitle">➕ کلاس جدید</h3>
+    <input type="hidden" id="classId">
+    <label>مربی *</label><select id="clCoach"></select>
+    <label>رشته ورزشی</label>
+    <select id="clSport">
+      <option>بدنسازی</option><option>فوتبال</option><option>والیبال</option>
+      <option>بسکتبال</option><option>شنا</option><option>کاراته</option>
+      <option>تکواندو</option><option>ژیمناستیک</option><option>یوگا</option>
+      <option>پینگ‌پنگ</option><option>بدمینتون</option><option>سایر</option>
+    </select>
+    <label>روزهای هفته</label>
+    <select id="clDays">
+      <option value="فرد">فرد (ش، د، چ)</option>
+      <option value="زوج">زوج (ی، س، پ)</option>
+      <option value="شنبه-چهارشنبه">شنبه تا چهارشنبه</option>
+      <option value="شنبه-پنجشنبه">شنبه تا پنجشنبه</option>
+      <option value="هرروزه">هر روزه</option>
+      <option value="جمعه">فقط جمعه</option>
+    </select>
+    <div class="row">
+      <div><label>شروع</label><input type="time" id="clStart" value="17:00"></div>
+      <div><label>پایان</label><input type="time" id="clEnd" value="18:30"></div>
+    </div>
+    <label>شهریه ماهانه این کلاس (تومان)</label>
+    <input id="clFee" type="number" placeholder="500000" inputmode="numeric" class="money-input">
+    <button class="btn btn-primary" onclick="saveClass()">💾 ذخیره</button>
+    <button class="btn btn-outline" onclick="closeModal('modalClass')">انصراف</button>
+  </div>
+</div>
+
+<!-- MODAL: Settings -->
+<div class="modal-back" id="modalSettings">
+  <div class="modal">
+    <div class="drag-handle"></div>
+    <h3>⚙️ تنظیمات</h3>
+    <label>Bot Token</label><input id="setToken" placeholder="123456:ABC-DEF...">
+    <label>Chat ID مدیر</label><input id="setChat" placeholder="123456789">
+    <label>نام باشگاه</label><input id="setClub" placeholder="باشگاه ورزشی">
+    <div class="hint">برای ساخت ربات به @BotFather در تلگرام پیام دهید.</div>
+    <div class="divider"></div>
+    <h3 style="font-size:15px">💾 پشتیبان‌گیری</h3>
+    <button class="btn btn-outline" onclick="exportBackup()">📥 دانلود پشتیبان (JSON)</button>
+    <button class="btn btn-outline" onclick="document.getElementById('backupInput').click()">📤 بازیابی از فایل</button>
+    <input type="file" id="backupInput" accept=".json" style="display:none" onchange="importBackup(event)">
+    <button class="btn btn-danger" onclick="resetAll()">🗑 بازنشانی کامل داده‌ها</button>
+    <button class="btn btn-primary" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+    <button class="btn btn-outline" onclick="closeModal('modalSettings')">بستن</button>
+  </div>
+</div>
+
+<!-- MODAL: Payment -->
+<div class="modal-back" id="modalPay">
+  <div class="modal">
+    <div class="drag-handle"></div>
+    <h3>💵 پرداخت شهریه</h3>
+    <input type="hidden" id="payMemberId">
+    <p id="payMemberName" style="font-weight:700; margin:8px 0; font-size:15px"></p>
+    <div id="payMemberClasses" style="font-size:12px; color:var(--muted); line-height:1.7; margin-bottom:8px"></div>
+    <label>ماه (شمسی)</label><select id="payMonth"></select>
+    <label>مبلغ پرداختی (تومان)</label>
+    <input id="payAmount" type="number" inputmode="numeric" class="money-input">
+    <button class="btn btn-primary" onclick="savePayment()">✅ ثبت پرداخت</button>
+    <button class="btn btn-outline" onclick="closeModal('modalPay')">انصراف</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+/* =========================================================
+   Storage & State
+   ========================================================= */
+const LS = {
+  members:'club_members_v2', coaches:'club_coaches_v2', classes:'club_classes_v2',
+  payments:'club_payments_v2', attendance:'club_attendance_v2',
+  settings:'club_settings', theme:'club_theme'
+};
+function load(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){ toast('خطا در ذخیره','error') } }
+
+let members     = load(LS.members, []);
+let coaches     = load(LS.coaches, []);
+let classes     = load(LS.classes, []);
+let payments    = load(LS.payments, []);
+let attendance  = load(LS.attendance, {});
+let settings    = load(LS.settings, {token:'', chat:'', club:'باشگاه ورزشی'});
+let theme       = load(LS.theme, 'light');
+let memberFilter = { q:'', coach:'', paid:'' };
+
+applyTheme();
+
+/* =========================================================
+   Migration
+   ========================================================= */
+(function migrateOldData(){
+  const oldMembers = load('club_members', []);
+  const oldCoaches = load('club_coaches', []);
+  if(classes.length===0 && oldMembers.length>0 && oldCoaches.length>0){
+    const classMap = {};
+    const newCoaches = oldCoaches.map(c=>({
+      id:c.id, first:c.first, last:c.last, phone:c.phone||'',
+      rate:Number(c.rate||40), fixed:Number(c.fixed||0)
+    }));
+    const newMembers = oldMembers.map(m=>{
+      const cid = m.coachId;
+      if(cid && m.sport && m.days && m.start && m.end){
+        const key = `${cid}|${m.sport}|${m.days}|${m.start}|${m.end}`;
+        if(!classMap[key]){
+          classMap[key] = {
+            id: crypto.randomUUID(), coachId:cid, sport:m.sport,
+            days:m.days, start:m.start, end:m.end, fee:Number(m.fee||0)
+          };
+        }
+        return { id:m.id, first:m.first, last:m.last, phone:m.phone||'', enrollments:[classMap[key].id] };
+      }
+      return {id:m.id, first:m.first, last:m.last, phone:m.phone||'', enrollments:[]};
+    });
+    members = newMembers;
+    coaches = newCoaches;
+    classes = Object.values(classMap);
+    save(LS.members, members);
+    save(LS.coaches, coaches);
+    save(LS.classes, classes);
+    ['club_members','club_coaches','club_payments','club_attendance'].forEach(k=>localStorage.removeItem(k));
+    toast('داده‌ها به ساختار جدید منتقل شد','success');
+  }
+})();
+
+/* =========================================================
+   Persian calendar
+   ========================================================= */
+const PM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const PW=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+function g2j(gy,gm,gd){
+  const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let jy=(gy<=1600)?0:979; gy-=(gy<=1600)?621:1600;
+  let gy2=(gm>2)?(gy+1):gy;
+  let days=(365*gy)+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)-80+gd+gdm[gm-1];
+  jy+=33*Math.floor(days/12053); days%=12053;
+  jy+=4*Math.floor(days/1461); days%=1461;
+  if(days>365){ jy+=Math.floor((days-1)/365); days=(days-1)%365; }
+  const jm=(days<186)?1+Math.floor(days/31):7+Math.floor((days-186)/30);
+  const jd=1+((days<186)?(days%31):((days-186)%30));
+  return {jy,jm,jd};
+}
+function j2g(jy,jm,jd){
+  let gy=(jy<=979)?621:1600; jy-=(jy<=979)?0:979;
+  let days=(365*jy)+(Math.floor(jy/33)*8)+Math.floor(((jy%33)+3)/4)+78+jd+((jm<7)?(jm-1)*31:((jm-7)*30)+186);
+  gy+=400*Math.floor(days/146097); days%=146097;
+  if(days>36524){ gy+=100*Math.floor(--days/36524); days%=36524; if(days>=365) days++; }
+  gy+=4*Math.floor(days/1461); days%=1461;
+  if(days>365){ gy+=Math.floor((days-1)/365); days=(days-1)%365; }
+  let gd=days+1;
+  const sa=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  let gm; for(gm=0;gm<13;gm++){ if(gd<=sa[gm]) break; gd-=sa[gm]; }
+  return {gy,gm,gd};
+}
+function todayJ(){ const n=new Date(); return g2j(n.getFullYear(),n.getMonth()+1,n.getDate()); }
+function jStr(j){ return `${j.jy}/${String(j.jm).padStart(2,'0')}/${String(j.jd).padStart(2,'0')}`; }
+function currentMK(){ const j=todayJ(); return `${j.jy}-${String(j.jm).padStart(2,'0')}`; }
+function mkLabel(k){ if(!k) return ''; const [y,m]=k.split('-'); return `${PM[+m-1]} ${y}`; }
+function monthOptions(sel){
+  const now=todayJ(); const o=[];
+  for(let y=now.jy-1;y<=now.jy+1;y++) for(let m=1;m<=12;m++){
+    const k=`${y}-${String(m).padStart(2,'0')}`;
+    o.push(`<option value="${k}" ${k===sel?'selected':''}>${PM[m-1]} ${y}</option>`);
+  }
+  return o.join('');
+}
+function daysInMonth(jy,jm){
+  if(jm<=6) return 31; if(jm<=11) return 30;
+  return ((jy-979)%33)%4===0 ? 30 : 29;
+}
+function weekdayOf(jy,jm,jd){
+  const g=j2g(jy,jm,jd); const d=new Date(g.gy,g.gm-1,g.gd);
+  return {6:0,0:1,1:2,2:3,3:4,4:5,5:6}[d.getDay()];
+}
+function classDaysMatch(days, wd){
+  switch(days){
+    case 'فرد': return [0,2,4].includes(wd);
+    case 'زوج': return [1,3,5].includes(wd);
+    case 'شنبه-چهارشنبه': return wd>=0 && wd<=4;
+    case 'شنبه-پنجشنبه': return wd>=0 && wd<=5;
+    case 'هرروزه': return true;
+    case 'جمعه': return wd===6;
+    default: return false;
+  }
+}
+function daysLabel(d){
+  return {'فرد':'فرد (ش،د،چ)','زوج':'زوج (ی،س،پ)','شنبه-چهارشنبه':'شنبه تا چهارشنبه','شنبه-پنجشنبه':'شنبه تا پنجشنبه','هرروزه':'هر روزه','جمعه':'فقط جمعه'}[d]||d;
+}
+
+/* =========================================================
+   Domain helpers
+   ========================================================= */
+function getCoach(id){ return coaches.find(c=>c.id===id) }
+function getClass(id){ return classes.find(c=>c.id===id) }
+function getMember(id){ return members.find(m=>m.id===id) }
+function classMemberCount(classId){
+  return members.filter(m=>(m.enrollments||[]).includes(classId)).length;
+}
+function memberClasses(m){
+  return (m.enrollments||[]).map(id=>getClass(id)).filter(Boolean);
+}
+function memberMonthlyFee(m){
+  return memberClasses(m).reduce((s,c)=>s+Number(c.fee||0),0);
+}
+function coachMonthlySalary(coach){
+  const coachClasses = classes.filter(c=>c.coachId===coach.id);
+  let total = 0;
+  coachClasses.forEach(c=>{
+    const cnt = classMemberCount(c.id);
+    total += cnt * Number(c.fee||0) * (Number(coach.rate||0)/100);
+  });
+  return Math.round(total + Number(coach.fixed||0));
+}
+function classMonthAttendanceCount(classId, mk){
+  let n=0;
+  Object.keys(attendance).forEach(k=>{
+    if(k.startsWith(classId+'|')){
+      const dp=k.split('|')[1];
+      if(dp.startsWith(mk) && Object.keys(attendance[k]).length>0) n++;
+    }
+  });
+  return n;
+}
+
+/* =========================================================
+   Utils - با ممیز فارسی
+   ========================================================= */
+function val(id){ return document.getElementById(id).value }
+
+/**
+ * فرمت‌دهی عدد با جداکننده هزارگان فارسی (٬)
+ * مثال: 1500000 → ۱٬۵۰۰٬۰۰۰
+ */
+function fmt(n){
+  const num = Number(n||0);
+  if(isNaN(num)) return '۰';
+  return num.toLocaleString('fa-IR', { useGrouping: true, maximumFractionDigits: 0 });
+}
+
+/**
+ * فقط جداکننده، بدون تبدیل رقم به فارسی (برای ورودی‌ها)
+ * مثال: 1500000 → 1,500,000
+ */
+function fmtRaw(n){
+  const num = Number(n||0);
+  if(isNaN(num)) return '0';
+  return num.toLocaleString('en-US', { useGrouping: true, maximumFractionDigits: 0 });
+}
+
+/**
+ * تبدیل عدد لاتین به فارسی با جداکننده
+ * برای ورودی‌های input که کاربر لاتین تایپ می‌کند
+ */
+function parseMoney(str){
+  if(!str) return 0;
+  const cleaned = String(str).replace(/[^\d]/g,'');
+  return Number(cleaned||0);
+}
+
+function toFa(n){ return String(n).replace(/\d/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]) }
+function closeModal(id){ document.getElementById(id).classList.remove('show') }
+function showLoading(b){ document.getElementById('loading').classList.toggle('show', b) }
+function toast(msg, type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='show '+type;
+  clearTimeout(t._t); t._t=setTimeout(()=>t.className='', 2400);
+}
+
+/* =========================================================
+   Money input handling - اعمال جداکننده هنگام تایپ
+   ========================================================= */
+function attachMoneyInputs(){
+  document.querySelectorAll('.money-input').forEach(inp=>{
+    if(inp._moneyAttached) return;
+    inp._moneyAttached = true;
+    // ذخیره مقدار اولیه
+    if(inp.value){
+      const raw = parseMoney(inp.value);
+      inp.dataset.raw = raw;
+      inp.type = 'text';
+      inp.inputMode = 'numeric';
+      inp.value = raw ? fmtRaw(raw) : '';
+    } else {
+      inp.type = 'text';
+      inp.inputMode = 'numeric';
+    }
+    inp.addEventListener('input', function(){
+      const raw = parseMoney(this.value);
+      this.dataset.raw = raw;
+      // حفظ موقعیت مکان‌نما تقریبی
+      const before = this.value.length;
+      this.value = raw ? fmtRaw(raw) : '';
+      const after = this.value.length;
+      const pos = this.selectionStart + (after - before);
+      try { this.setSelectionRange(pos, pos); } catch(e){}
+    });
+  });
+}
+// بعد از هر render اجرا شود
+const _origRender = render;
+render = function(){
+  _origRender();
+  attachMoneyInputs();
+};
+// همچنین برای مودال‌ها
+const _origOpenMemberModal = openMemberModal;
+
+/* =========================================================
+   Theme
+   ========================================================= */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', theme);
+  const b=document.getElementById('themeBtn');
+  if(b) b.textContent = theme==='dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name=theme-color]').setAttribute('content', theme==='dark'?'#0f172a':'#0f766e');
+}
+function toggleTheme(){ theme = theme==='dark'?'light':'dark'; save(LS.theme,theme); applyTheme(); }
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+let currentTab = 'home';
+let attView = { mode:'classes', classId:null, monthKey:null, date:null };
+let reportMonthKey = currentMK();
+let tempEnrollments = [];
+
+function switchTab(tab){
+  currentTab = tab;
+  if(tab==='attendance' && attView.mode==='classes') attView.monthKey=currentMK();
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function render(){
+  const app=document.getElementById('app');
+  if(currentTab==='home')       app.innerHTML=renderHome();
+  if(currentTab==='members')    app.innerHTML=renderMembers();
+  if(currentTab==='coaches')    app.innerHTML=renderCoaches();
+  if(currentTab==='classes')    app.innerHTML=renderClasses();
+  if(currentTab==='attendance') app.innerHTML=renderAttendance();
+  if(currentTab==='finance')    app.innerHTML=renderFinance();
+  if(currentTab==='reports')    app.innerHTML=renderReports();
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function renderHome(){
+  const j=todayJ(); const mk=currentMK(); const ml=mkLabel(mk);
+  const paid=payments.filter(p=>p.month===mk).reduce((s,p)=>s+Number(p.amount||0),0);
+  const due=members.reduce((s,m)=>s+memberMonthlyFee(m),0);
+  const unpaid=members.filter(m=>!payments.some(p=>p.memberId===m.id && p.month===mk)).length;
+  const pct = due>0 ? Math.round(paid/due*100) : 0;
+  return `
+    <div class="card" style="background:linear-gradient(135deg,var(--primary),var(--primary-d)); color:#fff; border:0">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div style="font-size:22px; font-weight:700">${jStr(j)}</div>
+          <div style="opacity:.9; font-size:13px; margin-top:2px">${PW[weekdayOf(j.jy,j.jm,j.jd)]} • ${ml}</div>
+        </div>
+        <div style="font-size:44px; opacity:.4">📅</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="icon">👥</div><div class="num">${toFa(members.length)}</div><div class="label">عضو</div></div>
+      <div class="stat-box"><div class="icon">🧑‍🏫</div><div class="num">${toFa(coaches.length)}</div><div class="label">مربی</div></div>
+      <div class="stat-box"><div class="icon">📚</div><div class="num">${toFa(classes.length)}</div><div class="label">کلاس</div></div>
+      <div class="stat-box"><div class="icon">📋</div><div class="num">${toFa(classes.reduce((s,c)=>s+classMemberCount(c.id),0))}</div><div class="label">ثبت‌نام کل</div></div>
+    </div>
+
+    <div class="card">
+      <h2>💵 مالی ${ml}</h2>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px">
+        <span style="color:var(--muted); font-size:13px">دریافتی از <span class="money">${fmt(due)}</span> ت</span>
+        <b style="color:var(--success); font-size:17px">${toFa(pct)}%</b>
+      </div>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:8px">
+        <span>✅ دریافت: <b class="money" style="color:var(--success)">${fmt(paid)}</b></span>
+        <span>❌ بدهکار: <b style="color:var(--danger)">${toFa(unpaid)} نفر</b></span>
+      </div>
+    </div>
+
+    <button class="btn btn-telegram" onclick="sendReportToTelegram()">📤 ارسال گزارش به تلگرام</button>
+    <button class="btn btn-outline" onclick="openMemberModal()">➕ ثبت عضو جدید</button>
+    <button class="btn btn-outline" onclick="openCoachModal()">➕ ثبت مربی جدید</button>
+    <button class="btn btn-outline" onclick="openClassModal()">➕ ثبت کلاس جدید</button>
+  `;
+}
+
+/* =========================================================
+   MEMBERS
+   ========================================================= */
+function renderMembers(){
+  const coachList = coaches.map(c=>({id:c.id, name:`${c.first} ${c.last}`}));
+  const mk = currentMK();
+
+  let filtered = members.filter(m=>{
+    const q = memberFilter.q.toLowerCase();
+    const matchQ = !q || `${m.first} ${m.last}`.toLowerCase().includes(q) || (m.phone||'').includes(q);
+    const matchCoach = !memberFilter.coach || (m.enrollments||[]).some(cid=>{
+      const c = getClass(cid); return c && c.coachId===memberFilter.coach;
+    });
+    const isPaid = payments.some(p=>p.memberId===m.id && p.month===mk);
+    const matchPaid = !memberFilter.paid || (memberFilter.paid==='paid'?isPaid:!isPaid);
+    return matchQ && matchCoach && matchPaid;
+  });
+
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h2 style="margin:0">👥 اعضا (${toFa(filtered.length)}/${toFa(members.length)})</h2>
+        <button class="btn btn-sm btn-primary" onclick="openMemberModal()">➕ افزودن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="search-box">
+        <span class="s-icon">🔍</span>
+        <input placeholder="جستجو نام یا شماره..." value="${memberFilter.q}" oninput="memberFilter.q=this.value; render()">
+      </div>
+      <div class="chips">
+        <div class="chip ${!memberFilter.paid?'active':''}" onclick="memberFilter.paid=''; render()">همه</div>
+        <div class="chip ${memberFilter.paid==='paid'?'active':''}" onclick="memberFilter.paid='paid'; render()">✅ پرداخت‌شده</div>
+        <div class="chip ${memberFilter.paid==='unpaid'?'active':''}" onclick="memberFilter.paid='unpaid'; render()">❌ بدهکار</div>
+      </div>
+      ${coaches.length ? `
+      <div class="chips">
+        <div class="chip ${!memberFilter.coach?'active':''}" onclick="memberFilter.coach=''; render()">همه مربیان</div>
+        ${coachList.map(c=>`<div class="chip ${memberFilter.coach===c.id?'active':''}" onclick="memberFilter.coach='${c.id}'; render()">${c.name}</div>`).join('')}
+      </div>` : ''}
+    </div>
+
+    ${filtered.length ? filtered.map(m=>{
+      const paid=payments.some(p=>p.memberId===m.id && p.month===mk);
+      const mcs = memberClasses(m);
+      const fee = memberMonthlyFee(m);
+      return `
+        <div class="item">
+          <div class="title">${m.first} ${m.last}
+            ${paid?'<span class="badge badge-green">✅ پرداخت شد</span>':'<span class="badge badge-warn">⏳ بدهکار</span>'}
+            ${mcs.length>1?`<span class="badge">${toFa(mcs.length)} کلاس</span>`:''}
+          </div>
+          <div class="meta">
+            📞 ${m.phone||'—'}<br>
+            💰 شهریه ماهانه: <b class="money" style="color:var(--primary)">${fmt(fee)} ت</b><br>
+            📚 کلاس‌ها:
+            ${mcs.length ? mcs.map(c=>{
+              const co=getCoach(c.coachId);
+              return `<div style="margin-top:4px; padding:4px 8px; background:var(--bg); border-radius:6px; font-size:11px">
+                🏅 ${c.sport} • 🧑‍🏫 ${co?co.first+' '+co.last:'—'} • 📅 ${daysLabel(c.days)} • 🕐 ${c.start}-${c.end} • <span class="money">${fmt(c.fee)}</span> ت
+              </div>`;
+            }).join('') : '<div style="color:var(--muted); font-size:11px; margin-top:4px">— عضو هیچ کلاسی نیست</div>'}
+          </div>
+          <div class="actions">
+            <button class="btn btn-sm btn-outline" onclick="editMember('${m.id}')">✏️ ویرایش</button>
+            <button class="btn btn-sm btn-primary" onclick="openPayModal('${m.id}')">💵 شهریه</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteMember('${m.id}')">🗑</button>
+          </div>
+        </div>`;
+    }).join('') : `<div class="card"><div class="empty"><div class="icon">👥</div>${members.length?'نتیجه‌ای یافت نشد':'هنوز عضوی ثبت نشده'}</div>${!members.length?'<button class="btn btn-primary" onclick="openMemberModal()">➕ ثبت اولین عضو</button>':''}</div>`}
+  `;
+}
+
+function openMemberModal(id){
+  document.getElementById('memberModalTitle').innerHTML = id ? '✏️ ویرایش عضو' : '➕ ثبت عضو جدید';
+  document.getElementById('memberId').value = id||'';
+  tempEnrollments = [];
+  if(id){
+    const m=members.find(x=>x.id===id);
+    if(m){
+      document.getElementById('mFirst').value=m.first;
+      document.getElementById('mLast').value=m.last;
+      document.getElementById('mPhone').value=m.phone||'';
+      tempEnrollments = [...(m.enrollments||[])];
+    }
+  } else {
+    ['mFirst','mLast','mPhone'].forEach(i=>document.getElementById(i).value='');
+  }
+  renderMemberClassPicker();
+  document.getElementById('modalMember').classList.add('show');
+}
+function renderMemberClassPicker(){
+  const list = document.getElementById('mClassList');
+  if(!classes.length){
+    list.innerHTML = '<div class="empty" style="padding:16px; font-size:12px">هنوز کلاسی تعریف نشده. ابتدا از تب «کلاس‌ها» اضافه کنید.</div>';
+  } else {
+    list.innerHTML = classes.map(c=>{
+      const co = getCoach(c.coachId);
+      const sel = tempEnrollments.includes(c.id);
+      return `<div class="class-select-row ${sel?'selected':''}" onclick="toggleEnroll('${c.id}')">
+        <div class="chk">✓</div>
+        <div class="info">
+          <div class="name">🏅 ${c.sport} — 🧑‍🏫 ${co?co.first+' '+co.last:'—'}</div>
+          <div class="sub">📅 ${daysLabel(c.days)} • 🕐 ${c.start}-${c.end} • <span class="money">${fmt(c.fee)}</span> ت</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const total = tempEnrollments.reduce((s,cid)=>{
+    const c = getClass(cid); return s + (c?Number(c.fee||0):0);
+  }, 0);
+  document.getElementById('mFeeTotal').textContent = fmt(total) + ' تومان';
+}
+function toggleEnroll(cid){
+  if(tempEnrollments.includes(cid)) tempEnrollments = tempEnrollments.filter(x=>x!==cid);
+  else tempEnrollments.push(cid);
+  renderMemberClassPicker();
+}
+function saveMember(){
+  const id=document.getElementById('memberId').value;
+  const data={ first:val('mFirst').trim(), last:val('mLast').trim(), phone:val('mPhone').trim(), enrollments:[...tempEnrollments] };
+  if(!data.first||!data.last){ toast('نام الزامی است','error'); return; }
+  if(id){ const i=members.findIndex(m=>m.id===id); members[i]={...members[i],...data}; }
+  else members.push({id:crypto.randomUUID(),...data,createdAt:Date.now()});
+  save(LS.members,members); closeModal('modalMember'); render(); toast('✅ ذخیره شد','success');
+}
+function editMember(id){ openMemberModal(id); }
+function deleteMember(id){
+  if(!confirm('این عضو حذف شود؟')) return;
+  members=members.filter(m=>m.id!==id);
+  payments=payments.filter(p=>p.memberId!==id);
+  Object.keys(attendance).forEach(k=>{ if(attendance[k][id]) delete attendance[k][id]; });
+  save(LS.members,members); save(LS.payments,payments); save(LS.attendance,attendance); render(); toast('حذف شد');
+}
+
+/* =========================================================
+   COACHES
+   ========================================================= */
+function renderCoaches(){
+  if(!coaches.length) return `<div class="card"><div class="empty"><div class="icon">🧑‍🏫</div>هنوز مربی ثبت نشده</div><button class="btn btn-primary" onclick="openCoachModal()">➕ ثبت اولین مربی</button></div>`;
+  return `
+    <div class="card"><div style="display:flex; justify-content:space-between; align-items:center">
+      <h2 style="margin:0">🧑‍🏫 مربیان (${toFa(coaches.length)})</h2>
+      <button class="btn btn-sm btn-primary" onclick="openCoachModal()">➕ افزودن</button>
+    </div></div>
+    ${coaches.map(c=>{
+      const myClasses = classes.filter(x=>x.coachId===c.id);
+      const salary = coachMonthlySalary(c);
+      const totalStudents = myClasses.reduce((s,cl)=>s+classMemberCount(cl.id),0);
+      return `
+        <div class="item">
+          <div class="title">${c.first} ${c.last} <span class="badge">${toFa(c.rate)}%</span></div>
+          <div class="meta">
+            📞 ${c.phone||'—'}<br>
+            💰 حقوق ماهانه: <b class="money" style="color:var(--primary); font-size:14px">${fmt(salary)} ت</b><br>
+            📚 ${toFa(myClasses.length)} کلاس • 👥 ${toFa(totalStudents)} شاگرد-کلاس
+          </div>
+          ${myClasses.length ? `<div style="margin-top:8px">${myClasses.map(cl=>`
+            <div class="coach-class">
+              <div class="t">🏅 ${cl.sport}</div>
+              <div class="m">📅 ${daysLabel(cl.days)} • 🕐 ${cl.start}-${cl.end} • 👥 ${toFa(classMemberCount(cl.id))} نفر • <span class="money">${fmt(cl.fee)}</span> ت</div>
+            </div>
+          `).join('')}</div>` : '<div style="color:var(--muted); font-size:11px; margin-top:6px">— هنوز کلاسی ندارد</div>'}
+          <div class="actions">
+            <button class="btn btn-sm btn-outline" onclick="openClassModalForCoach('${c.id}')">➕ کلاس جدید</button>
+            <button class="btn btn-sm btn-outline" onclick="editCoach('${c.id}')">✏️ ویرایش</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCoach('${c.id}')">🗑</button>
+          </div>
+        </div>`;
+    }).join('')}
+  `;
+}
+function openCoachModal(id){
+  document.getElementById('coachModalTitle').innerHTML = id ? '✏️ ویرایش مربی' : '➕ ثبت مربی جدید';
+  document.getElementById('coachId').value = id||'';
+  if(id){
+    const c=coaches.find(x=>x.id===id);
+    if(c){
+      document.getElementById('cFirst').value=c.first;
+      document.getElementById('cLast').value=c.last;
+      document.getElementById('cPhone').value=c.phone||'';
+      document.getElementById('cRate').value=c.rate;
+      document.getElementById('cFixed').value=c.fixed||0;
+    }
+  } else {
+    ['cFirst','cLast','cPhone'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('cRate').value='40';
+    document.getElementById('cFixed').value='0';
+  }
+  document.getElementById('modalCoach').classList.add('show');
+  setTimeout(attachMoneyInputs, 50);
+}
+function saveCoach(){
+  const id=document.getElementById('coachId').value;
+  const fixedInput = document.getElementById('cFixed');
+  const fixedRaw = fixedInput.dataset.raw !== undefined ? Number(fixedInput.dataset.raw||0) : Number(fixedInput.value||0);
+  const data={ first:val('cFirst').trim(), last:val('cLast').trim(), phone:val('cPhone').trim(),
+    rate:Number(val('cRate')||0), fixed:fixedRaw };
+  if(!data.first||!data.last){ toast('نام الزامی است','error'); return; }
+  if(id){ const i=coaches.findIndex(c=>c.id===id); coaches[i]={...coaches[i],...data}; }
+  else coaches.push({id:crypto.randomUUID(),...data,createdAt:Date.now()});
+  save(LS.coaches,coaches); closeModal('modalCoach'); render(); toast('✅ ذخیره شد','success');
+}
+function editCoach(id){ openCoachModal(id); }
+function deleteCoach(id){
+  if(!confirm('این مربی و همه کلاس‌هایش حذف شوند؟')) return;
+  const myClasses = classes.filter(c=>c.coachId===id).map(c=>c.id);
+  coaches=coaches.filter(c=>c.id!==id);
+  classes=classes.filter(c=>c.coachId!==id);
+  members=members.map(m=>({...m, enrollments:(m.enrollments||[]).filter(cid=>!myClasses.includes(cid))}));
+  save(LS.coaches,coaches); save(LS.classes,classes); save(LS.members,members);
+  render(); toast('حذف شد');
+}
+
+/* =========================================================
+   CLASSES
+   ========================================================= */
+function renderClasses(){
+  if(!classes.length) return `<div class="card"><div class="empty"><div class="icon">📚</div>هنوز کلاسی تعریف نشده</div><button class="btn btn-primary" onclick="openClassModal()">➕ ثبت اولین کلاس</button></div>`;
+  return `
+    <div class="card"><div style="display:flex; justify-content:space-between; align-items:center">
+      <h2 style="margin:0">📚 کلاس‌ها (${toFa(classes.length)})</h2>
+      <button class="btn btn-sm btn-primary" onclick="openClassModal()">➕ افزودن</button>
+    </div></div>
+    ${classes.map(c=>{
+      const co=getCoach(c.coachId);
+      const cnt=classMemberCount(c.id);
+      return `
+        <div class="item">
+          <div class="title">🏅 ${c.sport} <span class="badge">${toFa(cnt)} شاگرد</span></div>
+          <div class="meta">
+            🧑‍🏫 ${co?co.first+' '+co.last:'—'}<br>
+            📅 ${daysLabel(c.days)} • 🕐 ${c.start}-${c.end}<br>
+            💰 شهریه این کلاس: <b class="money" style="color:var(--primary)">${fmt(c.fee)} ت</b><br>
+            📊 درآمد کلاس: <span class="money">${fmt(cnt * Number(c.fee||0))}</span> ت
+          </div>
+          <div class="actions">
+            <button class="btn btn-sm btn-outline" onclick="editClass('${c.id}')">✏️ ویرایش</button>
+            <button class="btn btn-sm btn-outline" onclick="viewClassMembers('${c.id}')">👥 اعضا</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteClass('${c.id}')">🗑</button>
+          </div>
+        </div>`;
+    }).join('')}
+  `;
+}
+function openClassModal(id, coachId){
+  document.getElementById('classModalTitle').innerHTML = id ? '✏️ ویرایش کلاس' : '➕ ثبت کلاس جدید';
+  document.getElementById('classId').value = id||'';
+  const cs = document.getElementById('clCoach');
+  cs.innerHTML = coaches.length ? coaches.map(c=>`<option value="${c.id}">${c.first} ${c.last}</option>`).join('') : '<option value="">— ابتدا مربی ثبت کنید —</option>';
+  if(id){
+    const c=getClass(id);
+    if(c){
+      document.getElementById('clCoach').value=c.coachId;
+      document.getElementById('clSport').value=c.sport;
+      document.getElementById('clDays').value=c.days;
+      document.getElementById('clStart').value=c.start;
+      document.getElementById('clEnd').value=c.end;
+      const feeEl = document.getElementById('clFee');
+      feeEl.value = fmtRaw(c.fee||0);
+      feeEl.dataset.raw = c.fee||0;
+    }
+  } else {
+    if(coachId) document.getElementById('clCoach').value=coachId;
+    document.getElementById('clSport').value='بدنسازی';
+    document.getElementById('clDays').value='فرد';
+    document.getElementById('clStart').value='17:00';
+    document.getElementById('clEnd').value='18:30';
+    const feeEl = document.getElementById('clFee');
+    feeEl.value=''; feeEl.dataset.raw = 0;
+  }
+  document.getElementById('modalClass').classList.add('show');
+  setTimeout(attachMoneyInputs, 50);
+}
+function openClassModalForCoach(cid){ openClassModal(null, cid); }
+function saveClass(){
+  const id=document.getElementById('classId').value;
+  const feeEl = document.getElementById('clFee');
+  const feeRaw = feeEl.dataset.raw !== undefined ? Number(feeEl.dataset.raw||0) : Number(feeEl.value||0);
+  const data={ coachId:val('clCoach'), sport:val('clSport'), days:val('clDays'),
+    start:val('clStart'), end:val('clEnd'), fee:feeRaw };
+  if(!data.coachId){ toast('ابتدا مربی ثبت کنید','error'); return; }
+  if(!data.fee){ toast('شهریه را وارد کنید','error'); return; }
+  if(id){ const i=classes.findIndex(c=>c.id===id); classes[i]={...classes[i],...data}; }
+  else classes.push({id:crypto.randomUUID(),...data,createdAt:Date.now()});
+  save(LS.classes,classes); closeModal('modalClass'); render(); toast('✅ ذخیره شد','success');
+}
+function editClass(id){ openClassModal(id); }
+function deleteClass(id){
+  if(!confirm('این کلاس حذف شود؟ اعضا از آن خارج می‌شوند.')) return;
+  classes=classes.filter(c=>c.id!==id);
+  members=members.map(m=>({...m, enrollments:(m.enrollments||[]).filter(cid=>cid!==id)}));
+  Object.keys(attendance).forEach(k=>{ if(k.startsWith(id+'|')) delete attendance[k]; });
+  save(LS.classes,classes); save(LS.members,members); save(LS.attendance,attendance);
+  render(); toast('حذف شد');
+}
+function viewClassMembers(id){
+  const cls = getClass(id);
+  if(!cls) return;
+  const list = members.filter(m=>(m.enrollments||[]).includes(id));
+  const co = getCoach(cls.coachId);
+  const html = `
+    <h3 style="margin-bottom:8px">👥 اعضای کلاس ${cls.sport}</h3>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:10px">
+      🧑‍🏫 ${co?co.first+' '+co.last:'—'} • 📅 ${daysLabel(cls.days)} • 🕐 ${cls.start}-${cls.end} • <span class="money">${fmt(cls.fee)}</span> ت
+    </div>
+    ${list.length ? list.map((m,i)=>`
+      <div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:13px">
+        ${toFa(i+1)}. <b>${m.first} ${m.last}</b> ${m.phone?`<span style="color:var(--muted); font-size:11px">• ${m.phone}</span>`:''}
+      </div>`).join('') : '<div class="empty">عضوی در این کلاس نیست</div>'}
+    <button class="btn btn-outline" onclick="closeModal('modalInfo')">بستن</button>
+  `;
+  showInfoModal(html);
+}
+
+function showInfoModal(html){
+  let el = document.getElementById('modalInfo');
+  if(!el){
+    el = document.createElement('div');
+    el.id='modalInfo'; el.className='modal-back';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<div class="modal"><div class="drag-handle"></div>${html}</div>`;
+  el.classList.add('show');
+  el.onclick = e=>{ if(e.target===el) el.classList.remove('show'); };
+}
+
+/* =========================================================
+   ATTENDANCE
+   ========================================================= */
+function renderAttendance(){
+  if(attView.mode==='classes') return renderAttClasses();
+  if(attView.mode==='calendar') return renderAttCalendar();
+  if(attView.mode==='list') return renderAttList();
+  return '';
+}
+function renderAttClasses(){
+  const mk=attView.monthKey||currentMK();
+  return `
+    <div class="card">
+      <h2>📋 حضور و غیاب</h2>
+      <label>ماه</label>
+      <select onchange="attView.monthKey=this.value; render()">${monthOptions(mk)}</select>
+    </div>
+    <div class="card">
+      <h2>🎯 انتخاب کلاس</h2>
+      ${classes.length ? classes.map(c=>{
+        const cnt=classMemberCount(c.id);
+        const att=classMonthAttendanceCount(c.id, mk);
+        const co=getCoach(c.coachId);
+        return `<div class="att-class-card" onclick="openCal('${c.id}')">
+          <div class="title">🏅 ${c.sport} — ${co?co.first+' '+co.last:'—'}</div>
+          <div class="meta">📅 ${daysLabel(c.days)} • 🕐 ${c.start}-${c.end}<br>👥 ${toFa(cnt)} شاگرد ${att?`• ✅ ${toFa(att)} جلسه ثبت شده`:''}</div>
+        </div>`;
+      }).join('') : '<div class="empty"><div class="icon">📋</div>هنوز کلاسی وجود ندارد</div>'}
+    </div>
+  `;
+}
+function openCal(id){ attView.mode='calendar'; attView.classId=id; attView.monthKey=attView.monthKey||currentMK(); render(); }
+function renderAttCalendar(){
+  const cls=getClass(attView.classId);
+  if(!cls){ attView.mode='classes'; render(); return; }
+  const mk=attView.monthKey||currentMK();
+  const [jy,jm]=mk.split('-').map(Number);
+  const total=daysInMonth(jy,jm);
+  const first=weekdayOf(jy,jm,1);
+  let cal='<div class="att-calendar">';
+  ['ش','ی','د','س','چ','پ','ج'].forEach(w=>cal+=`<div class="att-cal-head">${w}</div>`);
+  for(let i=0;i<first;i++) cal+='<div></div>';
+  const today=todayJ();
+  for(let d=1;d<=total;d++){
+    const wd=weekdayOf(jy,jm,d);
+    const active=classDaysMatch(cls.days,wd);
+    const dk=`${jy}-${String(jm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const ak=`${cls.id}|${dk}`;
+    const has=attendance[ak] && Object.keys(attendance[ak]).length>0;
+    const isT=(today.jy===jy&&today.jm===jm&&today.jd===d);
+    if(active) cal+=`<div class="att-cal-day active ${isT?'today':''} ${has?'has-record':''}" onclick="openList('${dk}')">${toFa(d)}</div>`;
+    else cal+=`<div class="att-cal-day">${toFa(d)}</div>`;
+  }
+  cal+='</div>';
+  const co=getCoach(cls.coachId);
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+        <h2 style="margin:0; font-size:14px">📅 ${cls.sport} — ${co?co.first+' '+co.last:'—'}</h2>
+        <button class="btn btn-sm btn-outline" onclick="attView.mode='classes'; render()">‹ بازگشت</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:6px">📅 ${daysLabel(cls.days)} • 🕐 ${cls.start}-${cls.end} • 👥 ${toFa(classMemberCount(cls.id))} شاگرد</div>
+    </div>
+    <div class="card">
+      <h2>🗓 ${mkLabel(mk)}</h2>
+      <select onchange="attView.monthKey=this.value; render()">${monthOptions(mk)}</select>
+      ${cal}
+      <div class="hint" style="margin-top:10px">🔵 امروز • 🟢 جلسه ثبت شده • خاکستری: روز کلاس نیست</div>
+    </div>
+    <button class="btn btn-telegram" onclick="sendAttTG('${cls.id}','${mk}')">📤 ارسال گزارش به تلگرام</button>
+  `;
+}
+function openList(dk){ attView.mode='list'; attView.date=dk; render(); }
+function renderAttList(){
+  const cls=getClass(attView.classId);
+  if(!cls){ attView.mode='classes'; render(); return; }
+  const dk=attView.date; const [jy,jm,jd]=dk.split('-').map(Number);
+  const wd=weekdayOf(jy,jm,jd);
+  const ak=`${cls.id}|${dk}`;
+  const rec=attendance[ak]||{};
+  const classMembers=members.filter(m=>(m.enrollments||[]).includes(cls.id));
+  const pc=classMembers.filter(m=>rec[m.id]==='present').length;
+  const ac=classMembers.filter(m=>rec[m.id]==='absent').length;
+  const uc=classMembers.length-pc-ac;
+  const sorted=[...classMembers].sort((a,b)=>(a.last||'').localeCompare(b.last||'','fa'));
+  const co=getCoach(cls.coachId);
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+        <h2 style="margin:0; font-size:14px">📋 ${PW[wd]} ${toFa(jd)} ${PM[jm-1]}</h2>
+        <button class="btn btn-sm btn-outline" onclick="attView.mode='calendar'; render()">‹ بازگشت</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:6px">🏅 ${cls.sport} • 🧑‍🏫 ${co?co.first+' '+co.last:'—'} • 🕐 ${cls.start}-${cls.end}</div>
+      <div class="att-summary">
+        <span>✅ ${toFa(pc)}</span><span>❌ ${toFa(ac)}</span><span>⏳ ${toFa(uc)}</span><span>از ${toFa(classMembers.length)}</span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+        <b>لیست اعضای این کلاس</b>
+        <button class="btn btn-sm btn-success" onclick="markAll()">✅ همه حاضر</button>
+      </div>
+      <div class="att-list">
+        ${sorted.length ? sorted.map((m,i)=>{
+          const st=rec[m.id];
+          return `<div class="att-row">
+            <div class="info">
+              <div class="name">${toFa(i+1)}. ${m.first} ${m.last}</div>
+              <div class="sub">💰 شهریه این کلاس: <span class="money">${fmt(cls.fee)}</span> ت</div>
+            </div>
+            <div class="btns">
+              <button class="att-btn ${st==='present'?'present':''}" onclick="toggAtt('${m.id}','present')">✅</button>
+              <button class="att-btn ${st==='absent'?'absent':''}" onclick="toggAtt('${m.id}','absent')">❌</button>
+            </div>
+          </div>`;
+        }).join('') : '<div class="empty">عضوی در این کلاس نیست</div>'}
+      </div>
+    </div>
+    <button class="btn btn-telegram" onclick="sendAttTG('${cls.id}','${attView.monthKey}')">📤 ارسال گزارش ماه به تلگرام</button>
+  `;
+}
+function toggAtt(mid, st){
+  const ak=`${attView.classId}|${attView.date}`;
+  if(!attendance[ak]) attendance[ak]={};
+  if(attendance[ak][mid]===st) delete attendance[ak][mid];
+  else attendance[ak][mid]=st;
+  save(LS.attendance,attendance); render();
+}
+function markAll(){
+  const ak=`${attView.classId}|${attView.date}`;
+  if(!attendance[ak]) attendance[ak]={};
+  const classMembers=members.filter(m=>(m.enrollments||[]).includes(attView.classId));
+  classMembers.forEach(m=>{ if(!attendance[ak][m.id]) attendance[ak][m.id]='present'; });
+  save(LS.attendance,attendance); render(); toast('همه حاضر شدند','success');
+}
+
+/* =========================================================
+   FINANCE
+   ========================================================= */
+function renderFinance(){
+  const mk=currentMK(); const ml=mkLabel(mk);
+  const paid=payments.filter(p=>p.month===mk).reduce((s,p)=>s+Number(p.amount||0),0);
+  const due=members.reduce((s,m)=>s+memberMonthlyFee(m),0);
+  const salaries=coaches.map(c=>({c, salary:coachMonthlySalary(c)}));
+  const totalSal=salaries.reduce((s,x)=>s+x.salary,0);
+  const profit=paid-totalSal;
+  const profitColor = profit>=0?'var(--success)':'var(--danger)';
+  return `
+    <div class="card">
+      <h2>💰 گزارش مالی ${ml}</h2>
+      <div style="display:grid; gap:10px">
+        <div style="display:flex; justify-content:space-between; padding:10px; background:var(--success-light); border-radius:10px">
+          <span>شهریه دریافتی</span><b class="money" style="color:var(--success)">${fmt(paid)} ت</b>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px; background:var(--bg); border-radius:10px">
+          <span>کل شهریه</span><b class="money">${fmt(due)} ت</b>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:10px; background:var(--danger-light); border-radius:10px">
+          <span>حقوق مربیان</span><b class="money" style="color:var(--danger)">${fmt(totalSal)} ت</b>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:12px; background:var(--primary-light); border-radius:10px; border:2px solid var(--primary)">
+          <span><b>سود خالص</b></span><b class="money" style="color:${profitColor}; font-size:17px">${fmt(profit)} ت</b>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🧑‍🏫 حقوق مربیان</h2>
+      ${salaries.length ? salaries.map(x=>{
+        const myClasses = classes.filter(cl=>cl.coachId===x.c.id);
+        return `<div style="padding:10px 0; border-bottom:1px solid var(--border)">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
+            <b>${x.c.first} ${x.c.last}</b>
+            <b class="money" style="color:var(--primary); font-size:14px">${fmt(x.salary)} ت</b>
+          </div>
+          <div style="font-size:11px; color:var(--muted)">${toFa(myClasses.length)} کلاس • ${toFa(x.c.rate)}% + <span class="money">${fmt(x.c.fixed)}</span> ثابت</div>
+          ${myClasses.map(cl=>`
+            <div style="font-size:11px; color:var(--muted); padding-right:8px; margin-top:3px">
+              • ${cl.sport} — ${toFa(classMemberCount(cl.id))} نفر × <span class="money">${fmt(cl.fee)}</span> = <span class="money">${fmt(classMemberCount(cl.id)*cl.fee)}</span> × ${toFa(x.c.rate)}%
+            </div>`).join('')}
+        </div>`;
+      }).join('') : '<div class="empty">مربی ثبت نشده</div>'}
+    </div>
+    <button class="btn btn-telegram" onclick="sendReportToTelegram()">📤 ارسال گزارش به تلگرام</button>
+  `;
+}
+
+/* =========================================================
+   PAYMENT
+   ========================================================= */
+function openPayModal(mid){
+  const m=members.find(x=>x.id===mid); if(!m) return;
+  document.getElementById('payMemberId').value=mid;
+  document.getElementById('payMemberName').textContent=`${m.first} ${m.last}`;
+  const mcs=memberClasses(m);
+  document.getElementById('payMemberClasses').innerHTML = mcs.length
+    ? mcs.map(c=>`• ${c.sport} (${daysLabel(c.days)}) — <span class="money">${fmt(c.fee)}</span> ت`).join('<br>') + `<br><b style="color:var(--primary)">جمع: <span class="money">${fmt(memberMonthlyFee(m))}</span> ت</b>`
+    : '— عضو هیچ کلاسی نیست';
+  document.getElementById('payMonth').innerHTML=monthOptions(currentMK());
+  const amountEl = document.getElementById('payAmount');
+  amountEl.value = fmtRaw(memberMonthlyFee(m));
+  amountEl.dataset.raw = memberMonthlyFee(m);
+  document.getElementById('modalPay').classList.add('show');
+  setTimeout(attachMoneyInputs, 50);
+}
+function savePayment(){
+  const mid=document.getElementById('payMemberId').value;
+  const month=document.getElementById('payMonth').value;
+  const amtEl = document.getElementById('payAmount');
+  const amount = amtEl.dataset.raw !== undefined ? Number(amtEl.dataset.raw||0) : parseMoney(amtEl.value);
+  if(!amount){ toast('مبلغ را وارد کنید','error'); return; }
+  payments=payments.filter(p=>!(p.memberId===mid && p.month===month));
+  payments.push({id:crypto.randomUUID(),memberId:mid,month,amount,date:Date.now()});
+  save(LS.payments,payments); closeModal('modalPay'); render(); toast('✅ پرداخت ثبت شد','success');
+}
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+function renderReports(){
+  return `
+    <div class="card">
+      <h2>📊 گزارش‌ها</h2>
+      <label>ماه گزارش</label>
+      <div class="month-nav">
+        <button onclick="shiftMonth(-1)">‹</button>
+        <select onchange="reportMonthKey=this.value; render()">${monthOptions(reportMonthKey)}</select>
+        <button onclick="shiftMonth(1)">›</button>
+      </div>
+      <div class="hint">ماه انتخاب‌شده: ${mkLabel(reportMonthKey)}</div>
+    </div>
+    <div class="report-grid">
+      <div class="report-card">
+        <h3>💵 شهریه‌های پرداختی</h3>
+        <p>لیست اعضا با مبلغ کل شهریه (مجموع کلاس‌ها) و وضعیت پرداخت.</p>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pdf" onclick="exportTuitionPDF()">📄 PDF</button>
+          <button class="btn btn-sm btn-excel" onclick="exportTuitionExcel()">📊 Excel</button>
+        </div>
+        <div class="btn-row full">
+          <button class="btn btn-sm btn-telegram" onclick="sendPDFToTG('tuition')">📤 ارسال PDF به تلگرام</button>
+        </div>
+      </div>
+      <div class="report-card">
+        <h3>🧑‍🏫 حقوق مربیان</h3>
+        <p>محاسبه حقوق بر اساس همه کلاس‌های هر مربی و درصد سهم.</p>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pdf" onclick="exportSalaryPDF()">📄 PDF</button>
+          <button class="btn btn-sm btn-excel" onclick="exportSalaryExcel()">📊 Excel</button>
+        </div>
+        <div class="btn-row full">
+          <button class="btn btn-sm btn-telegram" onclick="sendPDFToTG('salary')">📤 ارسال PDF به تلگرام</button>
+        </div>
+      </div>
+      <div class="report-card">
+        <h3>📋 حضور و غیاب ماهیانه</h3>
+        <p>گزارش کامل حضور/غیاب همه اعضا در همه کلاس‌ها.</p>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pdf" onclick="exportAttPDF()">📄 PDF</button>
+          <button class="btn btn-sm btn-excel" onclick="exportAttExcel()">📊 Excel</button>
+        </div>
+        <div class="btn-row full">
+          <button class="btn btn-sm btn-telegram" onclick="sendPDFToTG('attendance')">📤 ارسال PDF به تلگرام</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function shiftMonth(d){
+  const [y,m]=reportMonthKey.split('-').map(Number);
+  let ny=y, nm=m+d;
+  if(nm>12){ nm=1; ny++; } else if(nm<1){ nm=12; ny--; }
+  reportMonthKey=`${ny}-${String(nm).padStart(2,'0')}`;
+  render();
+}
+
+/* =========================================================
+   Report HTML
+   ========================================================= */
+function buildTuitionHTML(mk){
+  const ml=mkLabel(mk);
+  let rows='';
+  members.forEach((m,i)=>{
+    const mcs=memberClasses(m);
+    const fee=memberMonthlyFee(m);
+    const p=payments.find(x=>x.memberId===m.id && x.month===mk);
+    rows+=`<tr>
+      <td>${toFa(i+1)}</td><td>${m.first} ${m.last}</td>
+      <td style="font-size:10px">${mcs.map(c=>c.sport).join(' + ')||'—'}</td>
+      <td style="font-size:10px">${toFa(mcs.length)}</td>
+      <td>${fmt(fee)}</td>
+      <td style="color:${p?'#16a34a':'#dc2626'}">${p?'پرداخت شد':'بدهکار'}</td>
+      <td>${p?fmt(p.amount):'۰'}</td>
+    </tr>`;
+  });
+  if(!rows) rows='<tr><td colspan="7" style="padding:16px;text-align:center">داده‌ای موجود نیست</td></tr>';
+  const totalFee=members.reduce((s,m)=>s+memberMonthlyFee(m),0);
+  const totalPaid=payments.filter(p=>p.month===mk).reduce((s,p)=>s+Number(p.amount||0),0);
+  return reportShell('گزارش شهریه‌های پرداختی', ml, `
+    <table>
+      <thead><tr>
+        <th>#</th><th>نام و نام خانوادگی</th><th>کلاس‌ها</th><th>تعداد کلاس</th>
+        <th>جمع شهریه (تومان)</th><th>وضعیت</th><th>پرداختی (تومان)</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr>
+        <td colspan="4" style="text-align:left">جمع کل</td>
+        <td>${fmt(totalFee)}</td><td>—</td><td style="color:#16a34a">${fmt(totalPaid)}</td>
+      </tr></tfoot>
+    </table>`);
+}
+function buildSalaryHTML(mk){
+  const ml=mkLabel(mk);
+  let rows='';
+  let totalSalary=0;
+  coaches.forEach((c,i)=>{
+    const myClasses = classes.filter(cl=>cl.coachId===c.id);
+    const totalStudents = myClasses.reduce((s,cl)=>s+classMemberCount(cl.id),0);
+    const totalIncome = myClasses.reduce((s,cl)=>s+classMemberCount(cl.id)*Number(cl.fee||0),0);
+    const percentShare = Math.round(totalIncome * (Number(c.rate||0)/100));
+    const sal = percentShare + Number(c.fixed||0);
+    totalSalary += sal;
+    rows+=`<tr>
+      <td>${toFa(i+1)}</td><td>${c.first} ${c.last}</td>
+      <td>${toFa(myClasses.length)}</td>
+      <td>${myClasses.map(cl=>cl.sport).join(' + ')||'—'}</td>
+      <td>${toFa(totalStudents)}</td>
+      <td>${fmt(totalIncome)}</td>
+      <td>${toFa(c.rate)}%</td><td>${fmt(percentShare)}</td>
+      <td>${fmt(c.fixed)}</td><td><b>${fmt(sal)}</b></td>
+    </tr>`;
+  });
+  if(!rows) rows='<tr><td colspan="10" style="padding:16px;text-align:center">داده‌ای موجود نیست</td></tr>';
+  return reportShell('گزارش حقوق ماهیانه مربیان', ml, `
+    <table>
+      <thead><tr>
+        <th>#</th><th>نام مربی</th><th>تعداد کلاس</th><th>رشته‌ها</th><th>کل شاگرد-کلاس</th>
+        <th>جمع درآمد (ت)</th><th>درصد</th><th>سهم درصدی (ت)</th><th>ثابت (ت)</th><th>حقوق کل (ت)</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr>
+        <td colspan="9" style="text-align:left">جمع کل حقوق</td>
+        <td style="color:#0f766e">${fmt(totalSalary)}</td>
+      </tr></tfoot>
+    </table>`);
+}
+function buildAttHTML(mk){
+  const ml=mkLabel(mk);
+  let idx=0, rows='';
+  classes.forEach(c=>{
+    const sessions=[];
+    Object.keys(attendance).forEach(a=>{
+      if(a.startsWith(c.id+'|')){
+        const dp=a.split('|')[1];
+        if(dp.startsWith(mk) && Object.keys(attendance[a]).length>0) sessions.push(dp);
+      }
+    });
+    const classMembers = members.filter(m=>(m.enrollments||[]).includes(c.id));
+    const co=getCoach(c.coachId);
+    const sorted=[...classMembers].sort((a,b)=>(a.last||'').localeCompare(b.last||'','fa'));
+    sorted.forEach(m=>{
+      idx++;
+      let p=0,ab=0;
+      sessions.forEach(d=>{
+        const st=attendance[`${c.id}|${d}`]?.[m.id];
+        if(st==='present') p++;
+        if(st==='absent') ab++;
+      });
+      const tot=p+ab; const pct=tot?Math.round(p/tot*100):0;
+      rows+=`<tr>
+        <td>${toFa(idx)}</td><td>${m.first} ${m.last}</td><td>${c.sport}</td>
+        <td>${co?co.first+' '+co.last:'—'}</td><td>${daysLabel(c.days)}</td>
+        <td>${c.start}-${c.end}</td><td>${toFa(sessions.length)}</td>
+        <td style="color:#16a34a">${toFa(p)}</td><td style="color:#dc2626">${toFa(ab)}</td>
+        <td>${toFa(pct)}%</td>
+      </tr>`;
+    });
+  });
+  if(!rows) rows='<tr><td colspan="10" style="padding:16px;text-align:center">داده‌ای موجود نیست</td></tr>';
+  return reportShell('گزارش حضور و غیاب ماهیانه', ml, `
+    <table>
+      <thead><tr>
+        <th>#</th><th>نام و نام خانوادگی</th><th>رشته</th><th>مربی</th><th>روزها</th>
+        <th>ساعت</th><th>جلسات</th><th>حاضر</th><th>غایب</th><th>درصد</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`);
+}
+function reportShell(title, monthLabel, tableHTML){
+  return `<div style="font-family:Vazirmatn,Tahoma,sans-serif; direction:rtl; padding:24px; background:#fff; color:#111827; width:1100px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #0f766e; padding-bottom:10px; margin-bottom:14px">
+      <div>
+        <h1 style="color:#0f766e; margin:0 0 4px; font-size:20px">${settings.club||'باشگاه ورزشی'}</h1>
+        <h2 style="margin:0; font-size:15px">${title} — ${monthLabel}</h2>
+      </div>
+      <div style="font-size:11px; color:#6b7280; text-align:left">تاریخ گزارش<br><b style="color:#111827">${jStr(todayJ())}</b></div>
+    </div>
+    <style>
+      table{width:100%; border-collapse:collapse; font-size:11px;}
+      th{background:#0f766e; color:#fff; padding:8px; border:1px solid #ccc; font-weight:600; text-align:center;}
+      td{padding:7px 8px; border:1px solid #ddd; text-align:center;}
+      tbody tr:nth-child(even){background:#f9fafb;}
+      tfoot td{background:#f3f4f6; font-weight:700; padding:8px;}
+    </style>
+    ${tableHTML}
+    <div style="margin-top:14px; font-size:10px; color:#9ca3af; text-align:center">تولید شده توسط برنامه منشی باشگاه</div>
+  </div>`;
+}
+
+/* =========================================================
+   PDF export
+   ========================================================= */
+async function renderToCanvas(html){
+  const c=document.createElement('div');
+  c.style.cssText='position:fixed;left:-99999px;top:0;';
+  c.innerHTML=html;
+  document.body.appendChild(c);
+  await new Promise(r=>setTimeout(r,350));
+  const canvas=await html2canvas(c.firstElementChild,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+  document.body.removeChild(c);
+  return canvas;
+}
+async function makePDF(html, filename){
+  if(!window.jspdf || !window.html2canvas){ toast('کتابخانه PDF نیاز به اینترنت (بار اول) دارد','error'); return null; }
+  showLoading(true);
+  try{
+    const canvas=await renderToCanvas(html);
+    const { jsPDF }=window.jspdf;
+    const w=297; const h=canvas.height*w/canvas.width;
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    let left=h, pos=0; const ph=210;
+    const img=canvas.toDataURL('image/jpeg',0.92);
+    pdf.addImage(img,'JPEG',0,pos,w,h); left-=ph;
+    while(left>0){ pos=left-h; pdf.addPage(); pdf.addImage(img,'JPEG',0,pos,w,h); left-=ph; }
+    pdf.save(filename);
+    return pdf.output('blob');
+  }catch(e){ toast('خطا: '+e.message,'error'); return null; }
+  finally{ showLoading(false); }
+}
+async function exportTuitionPDF(){ await makePDF(buildTuitionHTML(reportMonthKey), `گزارش-شهریه-${reportMonthKey}.pdf`); toast('PDF ذخیره شد','success'); }
+async function exportSalaryPDF(){ await makePDF(buildSalaryHTML(reportMonthKey), `گزارش-حقوق-${reportMonthKey}.pdf`); toast('PDF ذخیره شد','success'); }
+async function exportAttPDF(){ await makePDF(buildAttHTML(reportMonthKey), `گزارش-حضور-${reportMonthKey}.pdf`); toast('PDF ذخیره شد','success'); }
+
+/* =========================================================
+   Excel export
+   ========================================================= */
+function downloadCSV(name, rows){
+  const BOM='\uFEFF';
+  const csv=BOM+rows.map(r=>r.map(c=>{
+    const s=String(c ?? '');
+    if(s.includes(',')||s.includes('"')||s.includes('\n')) return '"'+s.replace(/"/g,'""')+'"';
+    return s;
+  }).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function exportTuitionExcel(){
+  const ml=mkLabel(reportMonthKey);
+  const rows=[
+    [`${settings.club||'باشگاه ورزشی'} — گزارش شهریه`],
+    [`ماه: ${ml}`,`تاریخ: ${jStr(todayJ())}`],[],
+    ['#','نام','کلاس‌ها','تعداد کلاس','جمع شهریه','وضعیت','پرداختی','تماس']
+  ];
+  members.forEach((m,i)=>{
+    const mcs=memberClasses(m);
+    const p=payments.find(x=>x.memberId===m.id && x.month===reportMonthKey);
+    rows.push([i+1,`${m.first} ${m.last}`,mcs.map(c=>c.sport).join(' + ')||'—',mcs.length,memberMonthlyFee(m),p?'پرداخت شد':'بدهکار',p?p.amount:0,m.phone||'—']);
+  });
+  const tf=members.reduce((s,m)=>s+memberMonthlyFee(m),0);
+  const tp=payments.filter(p=>p.month===reportMonthKey).reduce((s,p)=>s+Number(p.amount||0),0);
+  rows.push([],[``,``,``,'جمع',tf,'',tp,``]);
+  downloadCSV(`گزارش-شهریه-${reportMonthKey}.csv`,rows);
+  toast('Excel ذخیره شد','success');
+}
+function exportSalaryExcel(){
+  const ml=mkLabel(reportMonthKey);
+  const rows=[
+    [`${settings.club||'باشگاه ورزشی'} — گزارش حقوق`],
+    [`ماه: ${ml}`,`تاریخ: ${jStr(todayJ())}`],[],
+    ['#','مربی','تعداد کلاس','رشته‌ها','کل شاگرد','جمع درآمد','درصد','سهم درصدی','ثابت','کل']
+  ];
+  let tot=0;
+  coaches.forEach((c,i)=>{
+    const myClasses=classes.filter(cl=>cl.coachId===c.id);
+    const totalStudents=myClasses.reduce((s,cl)=>s+classMemberCount(cl.id),0);
+    const totalIncome=myClasses.reduce((s,cl)=>s+classMemberCount(cl.id)*Number(cl.fee||0),0);
+    const pc=Math.round(totalIncome*(Number(c.rate||0)/100));
+    const sal=pc+Number(c.fixed||0); tot+=sal;
+    rows.push([i+1,`${c.first} ${c.last}`,myClasses.length,myClasses.map(cl=>cl.sport).join(' + ')||'—',totalStudents,totalIncome,c.rate,pc,c.fixed,sal]);
+  });
+  rows.push([],['','','','','','','','','جمع',tot]);
+  downloadCSV(`گزارش-حقوق-${reportMonthKey}.csv`,rows);
+  toast('Excel ذخیره شد','success');
+}
+function exportAttExcel(){
+  const ml=mkLabel(reportMonthKey);
+  const rows=[
+    [`${settings.club||'باشگاه ورزشی'} — گزارش حضور و غیاب`],
+    [`ماه: ${ml}`,`تاریخ: ${jStr(todayJ())}`],[],
+    ['#','نام','رشته','مربی','روزها','ساعت','جلسات','حاضر','غایب','درصد']
+  ];
+  let idx=0;
+  classes.forEach(c=>{
+    const ses=[];
+    Object.keys(attendance).forEach(a=>{
+      if(a.startsWith(c.id+'|')){
+        const dp=a.split('|')[1];
+        if(dp.startsWith(reportMonthKey) && Object.keys(attendance[a]).length>0) ses.push(dp);
+      }
+    });
+    const classMembers=members.filter(m=>(m.enrollments||[]).includes(c.id));
+    const co=getCoach(c.coachId);
+    const sorted=[...classMembers].sort((a,b)=>(a.last||'').localeCompare(b.last||'','fa'));
+    sorted.forEach(m=>{
+      idx++;
+      let p=0,ab=0;
+      ses.forEach(d=>{
+        const st=attendance[`${c.id}|${d}`]?.[m.id];
+        if(st==='present') p++; if(st==='absent') ab++;
+      });
+      const tot=p+ab; const pct=tot?Math.round(p/tot*100):0;
+      rows.push([idx,`${m.first} ${m.last}`,c.sport,co?`${co.first} ${co.last}`:'—',daysLabel(c.days),`${c.start}-${c.end}`,ses.length,p,ab,pct+'%']);
+    });
+  });
+  downloadCSV(`گزارش-حضور-${reportMonthKey}.csv`,rows);
+  toast('Excel ذخیره شد','success');
+}
+
+/* =========================================================
+   Send PDF to Telegram
+   ========================================================= */
+async function sendPDFToTG(type){
+  if(!settings.token || !settings.chat){ toast('ابتدا تنظیمات را کامل کنید','error'); openSettings(); return; }
+  let html, filename, caption;
+  if(type==='tuition'){ html=buildTuitionHTML(reportMonthKey); filename=`tuition-${reportMonthKey}.pdf`; caption=`💵 گزارش شهریه — ${mkLabel(reportMonthKey)}`; }
+  else if(type==='salary'){ html=buildSalaryHTML(reportMonthKey); filename=`salary-${reportMonthKey}.pdf`; caption=`🧑‍🏫 گزارش حقوق مربیان — ${mkLabel(reportMonthKey)}`; }
+  else { html=buildAttHTML(reportMonthKey); filename=`attendance-${reportMonthKey}.pdf`; caption=`📋 گزارش حضور و غیاب — ${mkLabel(reportMonthKey)}`; }
+  showLoading(true);
+  try{
+    const canvas=await renderToCanvas(html);
+    const { jsPDF }=window.jspdf;
+    const w=297; const h=canvas.height*w/canvas.width;
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    let left=h, pos=0; const ph=210;
+    const img=canvas.toDataURL('image/jpeg',0.92);
+    pdf.addImage(img,'JPEG',0,pos,w,h); left-=ph;
+    while(left>0){ pos=left-h; pdf.addPage(); pdf.addImage(img,'JPEG',0,pos,w,h); left-=ph; }
+    const blob=pdf.output('blob');
+    await sendDocumentToTG(blob, filename, caption + `\n${settings.club||''}`);
+    toast('✅ PDF به تلگرام ارسال شد','success');
+  }catch(e){ toast('خطا: '+e.message,'error'); }
+  finally{ showLoading(false); }
+}
+async function sendDocumentToTG(blob, filename, caption){
+  const fd=new FormData();
+  fd.append('chat_id', settings.chat);
+  fd.append('document', blob, filename);
+  fd.append('caption', caption);
+  const res=await fetch(`https://api.telegram.org/bot${settings.token}/sendDocument`,{method:'POST',body:fd});
+  const data=await res.json();
+  if(!data.ok) throw new Error(data.description||'خطا در ارسال');
+  return data;
+}
+
+/* =========================================================
+   Text reports to Telegram
+   ========================================================= */
+async function sendReportToTelegram(){
+  if(!settings.token || !settings.chat){ toast('ابتدا تنظیمات را کامل کنید','error'); openSettings(); return; }
+  const mk=currentMK(); const ml=mkLabel(mk);
+  const paid=payments.filter(p=>p.month===mk).reduce((s,p)=>s+Number(p.amount||0),0);
+  const due=members.reduce((s,m)=>s+memberMonthlyFee(m),0);
+  let msg=`📊 <b>گزارش ماهانه باشگاه</b>\n<b>${settings.club||'باشگاه ورزشی'}</b>\n📅 ماه: <b>${ml}</b>\n━━━━━━━━━━━━━━\n\n`;
+  msg+=`<b>👥 اعضا (${toFa(members.length)} نفر):</b>\n`;
+  members.forEach((m,i)=>{
+    const mcs=memberClasses(m);
+    const p=payments.some(x=>x.memberId===m.id && x.month===mk);
+    msg+=`${toFa(i+1)}. <b>${m.first} ${m.last}</b> — ${toFa(mcs.length)} کلاس • ${fmt(memberMonthlyFee(m))} ت ${p?'✅':'❌'}\n`;
+  });
+  msg+=`\n<b>🧑‍🏫 مربیان:</b>\n`;
+  coaches.forEach((c,i)=>{
+    const myClasses = classes.filter(cl=>cl.coachId===c.id).length;
+    msg+=`${toFa(i+1)}. <b>${c.first} ${c.last}</b> — ${toFa(myClasses)} کلاس • ${fmt(coachMonthlySalary(c))} ت\n`;
+  });
+  const totSal=coaches.reduce((s,c)=>s+coachMonthlySalary(c),0);
+  msg+=`\n💵 <b>خلاصه:</b>\n• شهریه: ${fmt(due)} ت\n• دریافتی: ${fmt(paid)} ت\n• حقوق: ${fmt(totSal)} ت\n• سود: ${fmt(paid-totSal)} ت`;
+  await sendTextTG(msg);
+  toast('✅ ارسال شد','success');
+}
+async function sendAttTG(classId, mk){
+  if(!settings.token || !settings.chat){ toast('تنظیمات را کامل کنید','error'); openSettings(); return; }
+  const c=getClass(classId); if(!c) return;
+  const ml=mkLabel(mk);
+  const co=getCoach(c.coachId);
+  let msg=`📋 <b>گزارش حضور و غیاب</b>\n<b>${settings.club||'باشگاه ورزشی'}</b>\n📅 ${ml}\n🏅 ${c.sport} • 🧑‍🏫 ${co?co.first+' '+co.last:'—'}\n📅 ${daysLabel(c.days)} • 🕐 ${c.start}-${c.end}\n━━━━━━━━━━━━━━\n\n`;
+  const ses=[];
+  Object.keys(attendance).forEach(a=>{
+    if(a.startsWith(classId+'|')){
+      const dp=a.split('|')[1];
+      if(dp.startsWith(mk) && Object.keys(attendance[a]).length>0) ses.push(dp);
+    }
+  });
+  msg+=`📊 جلسات: <b>${toFa(ses.length)}</b>\n\n`;
+  const classMembers=members.filter(m=>(m.enrollments||[]).includes(classId));
+  const sorted=[...classMembers].sort((a,b)=>(a.last||'').localeCompare(b.last||'','fa'));
+  sorted.forEach((m,i)=>{
+    let p=0,ab=0;
+    ses.forEach(d=>{
+      const st=attendance[`${classId}|${d}`]?.[m.id];
+      if(st==='present') p++; if(st==='absent') ab++;
+    });
+    const tot=p+ab; const pct=tot?Math.round(p/tot*100):0;
+    msg+=`${toFa(i+1)}. <b>${m.first} ${m.last}</b> — ✅${toFa(p)} ❌${toFa(ab)} (${toFa(pct)}%)\n`;
+  });
+  await sendTextTG(msg);
+  toast('✅ ارسال شد','success');
+}
+async function sendTextTG(text){
+  const url=`https://api.telegram.org/bot${settings.token}/sendMessage`;
+  const chunks=splitMsg(text,4000);
+  for(const ch of chunks){
+    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:settings.chat,text:ch,parse_mode:'HTML'})});
+    const data=await res.json();
+    if(!data.ok){ toast('خطا: '+(data.description||'?'),'error'); return; }
+  }
+}
+function splitMsg(t, max){
+  if(t.length<=max) return [t];
+  const out=[]; let cur='';
+  t.split('\n').forEach(l=>{
+    if((cur+l+'\n').length>max){ if(cur) out.push(cur); cur=l+'\n'; } else cur+=l+'\n';
+  });
+  if(cur) out.push(cur);
+  return out;
+}
+
+/* =========================================================
+   Settings / Backup / Reset
+   ========================================================= */
+function openSettings(){
+  document.getElementById('setToken').value=settings.token||'';
+  document.getElementById('setChat').value=settings.chat||'';
+  document.getElementById('setClub').value=settings.club||'';
+  document.getElementById('modalSettings').classList.add('show');
+}
+function saveSettings(){
+  settings={token:val('setToken').trim(),chat:val('setChat').trim(),club:val('setClub').trim()};
+  save(LS.settings,settings); closeModal('modalSettings'); toast('✅ ذخیره شد','success');
+}
+function exportBackup(){
+  const data={members,coaches,classes,payments,attendance,settings,version:2,exportedAt:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`backup-club-${currentMK()}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('پشتیبان دانلود شد','success');
+}
+function importBackup(ev){
+  const file=ev.target.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!confirm('داده‌های فعلی با پشتیبان جایگزین شوند؟')) return;
+      members=d.members||[]; coaches=d.coaches||[]; classes=d.classes||[];
+      payments=d.payments||[]; attendance=d.attendance||{}; settings=d.settings||settings;
+      save(LS.members,members); save(LS.coaches,coaches); save(LS.classes,classes);
+      save(LS.payments,payments); save(LS.attendance,attendance); save(LS.settings,settings);
+      render(); closeModal('modalSettings'); toast('✅ بازیابی شد','success');
+    }catch(e){ toast('فایل معتبر نیست','error'); }
+  };
+  r.readAsText(file);
+  ev.target.value='';
+}
+function resetAll(){
+  if(!confirm('همه داده‌ها حذف شوند؟')) return;
+  if(!confirm('مطمئن هستید؟ یک بار دیگر تأیید کنید.')) return;
+  Object.values(LS).forEach(k=>localStorage.removeItem(k));
+  members=[]; coaches=[]; classes=[]; payments=[]; attendance={};
+  settings={token:'',chat:'',club:'باشگاه ورزشی'};
+  closeModal('modalSettings'); switchTab('home'); toast('همه داده‌ها پاک شد','success');
+}
+
+/* =========================================================
+   Init
+   ========================================================= */
+document.querySelectorAll('.modal-back').forEach(mb=>{
+  mb.addEventListener('click', e=>{ if(e.target===mb) mb.classList.remove('show'); });
+});
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+render();
+</script>
+</body>
+</html>
